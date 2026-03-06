@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrowseBot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🤖 BrowseBot</h1>
+      <div id="connection-status" class="status disconnected">
+        <span class="status-dot"></span>
+        <span class="status-text">Disconnected</span>
+      </div>
+    </header>
+
+    <!-- Views -->
+    <main id="main-content">
+      <!-- Onboarding View (shown when not paired) -->
+      <section id="view-onboarding" class="view">
+        <div class="onboarding">
+          <h2>Welcome to BrowseBot!</h2>
+          <p>Control your browser remotely via Telegram.</p>
+
+          <div class="steps">
+            <div class="step">
+              <span class="step-number">1</span>
+              <p>Start the local server</p>
+              <code>cd server && npm start</code>
+            </div>
+            <div class="step">
+              <span class="step-number">2</span>
+              <p>Open Telegram and message your bot</p>
+              <p class="hint">Send <code>/start</code> to get a pairing code</p>
+            </div>
+            <div class="step">
+              <span class="step-number">3</span>
+              <p>Enter the pairing code below</p>
+            </div>
+          </div>
+
+          <div class="pairing-form">
+            <input type="text" id="pairing-code" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}">
+            <button id="btn-pair" class="btn btn-primary">Connect</button>
+          </div>
+          <p id="pairing-error" class="error hidden"></p>
+        </div>
+      </section>
+
+      <!-- Main View (shown when paired) -->
+      <section id="view-main" class="view hidden">
+        <div class="device-info">
+          <span id="device-name">This Device</span>
+          <button id="btn-rename" class="btn-icon" title="Rename device">✏️</button>
+        </div>
+
+        <!-- Current Page Info -->
+        <div class="current-page">
+          <h3>Current Page</h3>
+          <p id="current-url" class="url">No page detected</p>
+        </div>
+
+        <!-- Workflow Actions -->
+        <div class="actions">
+          <button id="btn-add-workflow" class="btn btn-primary btn-large">
+            ➕ Add Workflow for This Page
+          </button>
+          <button id="btn-view-workflows" class="btn btn-secondary">
+            📋 View All Workflows
+          </button>
+        </div>
+
+        <!-- Warning for invalid pages -->
+        <div id="page-warning" class="warning hidden">
+          <p>⚠️ Please navigate to a web page to create a workflow.</p>
+          <p class="hint">Workflows can't be created on browser internal pages.</p>
+        </div>
+      </section>
+
+      <!-- Workflow Creation View -->
+      <section id="view-workflow-create" class="view hidden">
+        <div class="workflow-header">
+          <button id="btn-back" class="btn-icon">←</button>
+          <h2>Create Workflow</h2>
+        </div>
+
+        <div class="workflow-page-info">
+          <span class="label">Page:</span>
+          <span id="workflow-url" class="url"></span>
+        </div>
+
+        <!-- AI Chat Interface -->
+        <div class="chat-container">
+          <div id="chat-messages" class="chat-messages">
+            <div class="message assistant">
+              <p>Hi! I'll help you create a workflow for this page.</p>
+              <p>What would you like to automate? For example:</p>
+              <ul>
+                <li>"Generate an image with a prompt I provide"</li>
+                <li>"Extract all headlines from this news page"</li>
+                <li>"Fill out a form with data I specify"</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <textarea id="chat-input" placeholder="Describe what you want to automate..." rows="2"></textarea>
+            <button id="btn-send" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+
+        <!-- Workflow Preview (shown after AI generates) -->
+        <div id="workflow-preview" class="workflow-preview hidden">
+          <h3>Generated Workflow</h3>
+          <div id="workflow-steps" class="workflow-steps"></div>
+          <div class="workflow-actions">
+            <button id="btn-save-workflow" class="btn btn-primary">Save Workflow</button>
+            <button id="btn-edit-workflow" class="btn btn-secondary">Edit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflows List View -->
+      <section id="view-workflows" class="view hidden">
+        <div class="workflow-header">
+          <button id="btn-back-list" class="btn-icon">←</button>
+          <h2>Your Workflows</h2>
+        </div>
+        <div id="workflows-list" class="workflows-list">
+          <p class="empty-state">No workflows yet. Create one to get started!</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="btn-settings" class="btn-icon" title="Settings">⚙️</button>
+      <button id="btn-help" class="btn-icon" title="Help">❓</button>
+    </footer>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
